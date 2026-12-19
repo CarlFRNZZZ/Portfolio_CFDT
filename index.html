@@ -62,7 +62,11 @@
     .intro-dots i{display:block;width:14px;height:14px;border-radius:50%;background:#ff5f57}
     .intro-dots i:nth-child(2){background:#ffbd2e}.intro-dots i:nth-child(3){background:#28c840}
     .intro-code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(.78rem,2.2vw,1.05rem)/1.85 ui-monospace,SFMono-Regular,Consolas,monospace}
-    .intro-code .key{color:#d7d2c4}.intro-code .value{color:#ff5a1f}.intro-code.typing::after{content:"▍";display:inline-block;color:#ff5a1f;animation:terminalBlink .8s steps(2,start) infinite}@keyframes terminalBlink{to{visibility:hidden}}
+    .intro-code .key{color:#d7d2c4}.intro-code .value{color:#ff5a1f}.intro-code .value.typing::after{content:"▍";display:inline-block;color:#ff5a1f;animation:terminalBlink .8s steps(2,start) infinite}@keyframes terminalBlink{to{visibility:hidden}}
+    .intro-hello{transition:opacity .28s ease,transform .28s ease}
+    .intro-hello.swap-out{opacity:0;transform:translateY(-18px)}
+    .intro-hello.swap-in{animation:greetingIn .45s ease both}
+    @keyframes greetingIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
     .intro-skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));right:20px;border:1px solid #777;border-radius:999px;background:#292929;color:#eee;padding:10px 16px;font:inherit;font-size:.85rem;cursor:pointer;z-index:2}
     @keyframes introHello{to{opacity:1;transform:translateY(0)}}
     @keyframes introTerminal{to{opacity:1;transform:translateY(0)}}
@@ -134,10 +138,10 @@
     <div class="intro-dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <pre class="intro-code" id="introCode"><span class="key">{
   "about_me": {
-    "name": </span><span class="value">"Carl Frances T."</span><span class="key">,
-    "career_focus": </span><span class="value">"Project Management"</span><span class="key">,
-    "working_style": </span><span class="value">"AI-Assisted Workflows"</span><span class="key">,
-    "quality_focus": </span><span class="value">"Manual &amp; Automated QA"</span><span class="key">
+    "name": </span><span class="value" data-type-value="&quot;Carl Frances T.&quot;">&quot;Carl Frances T.&quot;</span><span class="key">,
+    "career_focus": </span><span class="value" data-type-value="&quot;Project Management&quot;">&quot;Project Management&quot;</span><span class="key">,
+    "working_style": </span><span class="value" data-type-value="&quot;AI-Assisted Workflows&quot;">&quot;AI-Assisted Workflows&quot;</span><span class="key">,
+    "quality_focus": </span><span class="value" data-type-value="&quot;Manual &amp; Automated QA&quot;">&quot;Manual &amp; Automated QA&quot;</span><span class="key">
   }
 }</span></pre>
   </div>
@@ -323,38 +327,52 @@ Verify E-Sign Not Allowed
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>
   (() => {
-    const code = document.getElementById('introCode');
-    if (!code) return;
-
-    // Keep the complete terminal content visible as a fallback if scripting is unavailable.
-    const finalMarkup = code.innerHTML;
-    const fullText = code.textContent || '';
-    let index = 0;
-    let timer = null;
-
-    const typeCharacter = () => {
-      timer = null;
-      if (index >= fullText.length) {
-        code.classList.remove('typing');
-        code.innerHTML = finalMarkup;
-        return;
-      }
-      code.textContent += fullText.charAt(index);
-      index += 1;
-      timer = window.setTimeout(typeCharacter, index < 12 ? 75 : 24);
+    // Type only the orange JSON values. Keys, braces and punctuation stay visible.
+    const values = Array.from(document.querySelectorAll('#introCode [data-type-value]'));
+    const typeValue = (element, text, done) => {
+      let i = 0;
+      element.textContent = '';
+      element.classList.add('typing');
+      const step = () => {
+        if (i < text.length) {
+          element.textContent += text.charAt(i++);
+          window.setTimeout(step, 48);
+        } else {
+          element.classList.remove('typing');
+          if (done) window.setTimeout(done, 180);
+        }
+      };
+      step();
     };
 
-    // Begin only after the terminal panel has appeared.
-    code.textContent = '';
-    code.classList.add('typing');
-    timer = window.setTimeout(typeCharacter, 900);
+    const runValues = (index = 0) => {
+      if (index >= values.length) return;
+      const el = values[index];
+      const text = el.getAttribute('data-type-value') || '';
+      typeValue(el, text, () => runValues(index + 1));
+    };
+    if (values.length) {
+      values.forEach(el => { el.textContent = ''; });
+      window.setTimeout(() => runValues(0), 950);
+    }
 
-    // If the page is backgrounded during typing, resume safely when visible again.
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && index < fullText.length && timer === null) {
-        timer = window.setTimeout(typeCharacter, 80);
-      }
-    });
+    // Rotate the greeting in several languages, matching the reference's word swap.
+    const greeting = document.getElementById('introGreeting');
+    const greetings = ['Hello!', 'Bonjour!', 'Hola!', 'Kumusta!', 'Ciao!', '你好!', 'こんにちは!'];
+    if (greeting) {
+      let current = 0;
+      window.setInterval(() => {
+        greeting.classList.add('swap-out');
+        window.setTimeout(() => {
+          current = (current + 1) % greetings.length;
+          greeting.textContent = greetings[current];
+          greeting.classList.remove('swap-out');
+          greeting.classList.remove('swap-in');
+          void greeting.offsetWidth;
+          greeting.classList.add('swap-in');
+        }, 300);
+      }, 2300);
+    }
   })();
 
   (() => {
