@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Carl Frances Tudtud — Project Management, AI-Assisted Workflows, Software QA and Real Estate Brokerage.">
   <title>Carl Frances Tudtud | Project Management, AI Workflows, QA & Real Estate</title>
+  <!-- Portfolio intro animation revision: value-only typing + multilingual greeting -->
   <style>
     :root{--ink:#17212b;--muted:#607080;--paper:#f6f8fa;--card:#fff;--line:#e4e9ee;--accent:#176b67;--accent2:#dff2ef}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
@@ -138,10 +139,10 @@
     <div class="intro-dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <pre class="intro-code" id="introCode"><span class="key">{
   "about_me": {
-    "name": </span><span class="value" data-type-value="&quot;Carl Frances T.&quot;">&quot;Carl Frances T.&quot;</span><span class="key">,
-    "career_focus": </span><span class="value" data-type-value="&quot;Project Management&quot;">&quot;Project Management&quot;</span><span class="key">,
-    "working_style": </span><span class="value" data-type-value="&quot;AI-Assisted Workflows&quot;">&quot;AI-Assisted Workflows&quot;</span><span class="key">,
-    "quality_focus": </span><span class="value" data-type-value="&quot;Manual &amp; Automated QA&quot;">&quot;Manual &amp; Automated QA&quot;</span><span class="key">
+    "name": </span><span class="value" data-type-value="&quot;Carl Frances T.&quot;"></span><span class="key">,
+    "career_focus": </span><span class="value" data-type-value="&quot;Project Management&quot;"></span><span class="key">,
+    "working_style": </span><span class="value" data-type-value="&quot;AI-Assisted Workflows&quot;"></span><span class="key">,
+    "quality_focus": </span><span class="value" data-type-value="&quot;Manual &amp; Automated QA&quot;"></span><span class="key">
   }
 }</span></pre>
   </div>
@@ -336,7 +337,7 @@ Verify E-Sign Not Allowed
       const step = () => {
         if (i < text.length) {
           element.textContent += text.charAt(i++);
-          window.setTimeout(step, 48);
+          window.setTimeout(step, 85);
         } else {
           element.classList.remove('typing');
           if (done) window.setTimeout(done, 180);
@@ -353,12 +354,12 @@ Verify E-Sign Not Allowed
     };
     if (values.length) {
       values.forEach(el => { el.textContent = ''; });
-      window.setTimeout(() => runValues(0), 950);
+      window.setTimeout(() => runValues(0), 350);
     }
 
     // Rotate the greeting in several languages, matching the reference's word swap.
     const greeting = document.getElementById('introGreeting');
-    const greetings = ['Hello!', 'Bonjour!', 'Hola!', 'Kumusta!', 'Ciao!', '你好!', 'こんにちは!'];
+    const greetings = ['Hello!', 'Bonjour!', 'Hola!', 'Kumusta!', 'Ciao!', '你好!', 'こんにちは!', '안녕하세요!'];
     if (greeting) {
       let current = 0;
       window.setInterval(() => {
@@ -371,7 +372,7 @@ Verify E-Sign Not Allowed
           void greeting.offsetWidth;
           greeting.classList.add('swap-in');
         }, 300);
-      }, 2300);
+      }, 2600);
     }
   })();
 
